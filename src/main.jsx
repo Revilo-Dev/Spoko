@@ -12,7 +12,7 @@ const navigationLinks = [
 const flyerClasses = ['flyer-back', 'flyer-middle', 'flyer-front']
 const headerFlyerFiles = [
   '1-Spoko Scoops.png',
-  '2-Spoko Thai.png',
+  '4-Spoko Sushi.png',
   '3-Spoko Florist.png',
 ]
 
@@ -196,7 +196,7 @@ function App() {
               <h3>Graphic design</h3><p>Distinctive visuals and a consistent look that make your brand easy to recognise.</p>
             </article>
             <article className="service-card reveal">
-              <div className="service-image"><img src="/assets/promo/2-Spoko Thai.png" alt="Restaurant social promotion artwork for a food business" loading="lazy" /></div>
+              <div className="service-image"><img src="/assets/promo/4-Spoko Sushi.png" alt="Restaurant social promotion artwork for a food business" loading="lazy" /></div>
               <div className="service-meta"><span>04</span><span>SOCIAL</span></div>
               <h3>Social promotion</h3><p>Useful, engaging content that keeps you part of the conversation with your audience.</p>
             </article>
