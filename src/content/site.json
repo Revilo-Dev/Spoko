@@ -5,5 +5,12 @@
   "footer_line2": "Made with character.",
   "location_line1": "Springfield, 4300",
   "location_line2": "Queensland, Australia",
-  "abn": "27 526 508 101"
+  "abn": "27 526 508 101",
+  "colours": {
+    "bg": "#171916",
+    "surface": "#22251f",
+    "surface_raised": "#2b2e28",
+    "text": "#f4f2eb",
+    "accent": "#f97316"
+  }
 }

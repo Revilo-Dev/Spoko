@@ -95,3 +95,12 @@ collections:
           - { label: Location - line 1, name: location_line1, widget: string }
           - { label: Location - line 2, name: location_line2, widget: string }
           - { label: ABN (number only), name: abn, widget: string }
+          - label: Colours
+            name: colours
+            widget: object
+            fields:
+              - { label: Page background, name: bg, widget: color }
+              - { label: Card and panel background, name: surface, widget: color }
+              - { label: Raised panel background, name: surface_raised, widget: color }
+              - { label: Text colour, name: text, widget: color }
+              - { label: Accent colour (the orange), name: accent, widget: color }
