@@ -1,0 +1,38 @@
+backend:
+  name: github
+  repo: Revilo-Dev/Spoko
+  branch: main
+  # base_url: https://YOUR-AUTH-WORKER.workers.dev
+
+site_url: https://spoko.site
+media_folder: public/assets/uploads
+public_folder: /assets/uploads
+
+collections:
+  - name: settings
+    label: Site settings
+    files:
+      - name: site
+        label: Brand & colours
+        file: src/content/site.json
+        fields:
+          - { label: Business name, name: title, widget: string }
+          - { label: Tagline, name: tagline, widget: string }
+          - { label: Primary colour, name: primary, widget: color }
+          - { label: Background colour, name: background, widget: color }
+          - { label: Text colour, name: text, widget: color }
+
+      - name: home
+        label: Home page sections
+        file: src/content/home.json
+        fields:
+          - label: Sections
+            name: sections
+            widget: list
+            summary: "{{fields.heading}}"
+            fields:
+              - { label: Heading, name: heading, widget: string }
+              - { label: Text, name: text, widget: text }
+              - { label: Image, name: image, widget: image, required: false }
+              - { label: Button label, name: button_label, widget: string, required: false }
+              - { label: Button link, name: button_link, widget: string, required: false }
