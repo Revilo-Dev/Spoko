@@ -1,0 +1,25 @@
+/* Grid layout for galleries (the slideshow uses the existing portfolio styles) */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 1rem;
+}
+
+.gallery-grid-item {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+
+.gallery-grid-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.gallery-grid-item figcaption {
+  padding: 0.6rem 0.8rem;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}

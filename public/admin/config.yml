@@ -104,3 +104,62 @@ collections:
               - { label: Raised panel background, name: surface_raised, widget: color }
               - { label: Text colour, name: text, widget: color }
               - { label: Accent colour (the orange), name: accent, widget: color }
+
+      - name: galleries
+        label: Galleries
+        file: src/content/galleries.json
+        fields:
+          - label: Main portfolio gallery (the big slideshow)
+            name: portfolio
+            widget: object
+            fields:
+              - label: Layout
+                name: layout
+                widget: select
+                options:
+                  - { label: Slideshow, value: carousel }
+                  - { label: Grid, value: grid }
+                default: carousel
+              - label: Images (drag to reorder)
+                name: images
+                widget: list
+                summary: "{{fields.image}}"
+                fields:
+                  - { label: Image, name: image, widget: image, media_folder: /public/assets/promo, public_folder: /assets/promo }
+                  - { label: Image description (for accessibility), name: alt, widget: string, required: false }
+                  - { label: Caption (grid only), name: caption, widget: string, required: false }
+
+          - label: Extra galleries
+            name: extra
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Name (for you only), name: title, widget: string }
+              - { label: Heading shown on the page, name: heading, widget: string, required: false }
+              - { label: Heading italic ending, name: heading_emphasis, widget: string, required: false }
+              - label: Where it appears
+                name: placement
+                widget: select
+                options:
+                  - { label: After the top section, value: hero }
+                  - { label: After the portfolio, value: portfolio }
+                  - { label: After the about section, value: about }
+                  - { label: After the approach section, value: approach }
+                  - { label: After the contact section, value: contact }
+                  - { label: Hidden (not shown), value: hidden }
+                default: portfolio
+              - label: Layout
+                name: layout
+                widget: select
+                options:
+                  - { label: Slideshow, value: carousel }
+                  - { label: Grid, value: grid }
+                default: grid
+              - label: Images (drag to reorder)
+                name: images
+                widget: list
+                summary: "{{fields.image}}"
+                fields:
+                  - { label: Image, name: image, widget: image, media_folder: /public/assets/promo, public_folder: /assets/promo }
+                  - { label: Image description (for accessibility), name: alt, widget: string, required: false }
+                  - { label: Caption (grid only), name: caption, widget: string, required: false }
