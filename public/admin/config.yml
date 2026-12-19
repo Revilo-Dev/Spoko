@@ -9,30 +9,89 @@ media_folder: public/assets/uploads
 public_folder: /assets/uploads
 
 collections:
-  - name: settings
-    label: Site settings
+  - name: pages
+    label: Website content
     files:
-      - name: site
-        label: Brand & colours
-        file: src/content/site.json
-        fields:
-          - { label: Business name, name: title, widget: string }
-          - { label: Tagline, name: tagline, widget: string }
-          - { label: Primary colour, name: primary, widget: color }
-          - { label: Background colour, name: background, widget: color }
-          - { label: Text colour, name: text, widget: color }
-
       - name: home
-        label: Home page sections
+        label: Home page
         file: src/content/home.json
         fields:
-          - label: Sections
-            name: sections
-            widget: list
-            summary: "{{fields.heading}}"
+          - label: Top section (hero)
+            name: hero
+            widget: object
+            fields:
+              - { label: Small heading above the title, name: eyebrow, widget: string }
+              - { label: Title - first line, name: title_start, widget: string }
+              - { label: Title - italic word, name: title_italic, widget: string }
+              - { label: Title - last word (the full stop is added for you), name: title_end, widget: string }
+              - { label: Intro text, name: text, widget: text }
+              - { label: Button text, name: button, widget: string }
+
+          - label: Portfolio heading
+            name: portfolio
+            widget: object
             fields:
               - { label: Heading, name: heading, widget: string }
+              - { label: Italic ending, name: heading_emphasis, widget: string }
+
+          - label: About section
+            name: about
+            widget: object
+            fields:
+              - { label: Small heading, name: kicker, widget: string }
+              - { label: Heading, name: heading, widget: string }
+              - { label: Heading - italic second line, name: heading_emphasis, widget: string }
               - { label: Text, name: text, widget: text }
-              - { label: Image, name: image, widget: image, required: false }
-              - { label: Button label, name: button_label, widget: string, required: false }
-              - { label: Button link, name: button_link, widget: string, required: false }
+
+          - label: Services (the four cards)
+            name: services
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - label: Image
+                name: image
+                widget: image
+                media_folder: /public/assets/promo
+                public_folder: /assets/promo
+              - { label: Image description (for accessibility), name: image_alt, widget: string }
+              - { label: Small tag, name: tag, widget: string }
+              - { label: Title, name: title, widget: string }
+              - { label: Text, name: text, widget: text }
+
+          - label: Approach section
+            name: approach
+            widget: object
+            fields:
+              - { label: Heading, name: heading, widget: string }
+              - { label: Heading - italic second line, name: heading_emphasis, widget: string }
+              - { label: Text, name: text, widget: text }
+              - label: Steps
+                name: steps
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: Small label, name: label, widget: string }
+                  - { label: Title, name: title, widget: string }
+                  - { label: Text, name: text, widget: text }
+
+          - label: Contact section
+            name: contact
+            widget: object
+            fields:
+              - { label: Small heading, name: kicker, widget: string }
+              - { label: Heading, name: heading, widget: string }
+              - { label: Heading - italic ending, name: heading_emphasis, widget: string }
+              - { label: Text, name: text, widget: text }
+              - { label: Button text, name: button, widget: string }
+
+      - name: site
+        label: Site details (header and footer)
+        file: src/content/site.json
+        fields:
+          - { label: Contact email, name: email, widget: string }
+          - { label: Top-right button text, name: header_button, widget: string }
+          - { label: Footer tagline - line 1, name: footer_line1, widget: string }
+          - { label: Footer tagline - line 2, name: footer_line2, widget: string }
+          - { label: Location - line 1, name: location_line1, widget: string }
+          - { label: Location - line 2, name: location_line2, widget: string }
+          - { label: ABN (number only), name: abn, widget: string }

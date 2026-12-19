@@ -2,8 +2,10 @@ import React, { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import './styles.css'
 import './theme.js'
+import site from './content/site.json'
+import home from './content/home.json'
 
-const email = 'contact@spoko.site'
+const email = site.email
 const navigationLinks = [
   { id: 'portfolio', label: 'Portfolio' },
   { id: 'about', label: 'About' },
@@ -137,7 +139,7 @@ function App() {
           <nav id="main-navigation" className={menuOpen ? 'nav nav-open' : 'nav'} aria-label="Main navigation">
             {navigationLinks.map(({ id, label }) => <a key={id} href={`#${id}`} aria-current={activeSection === id ? 'location' : undefined} onClick={closeMenu}>{label}</a>)}
           </nav>
-          <a className="header-cta" href={`mailto:${email}`}>Let's talk <Arrow diagonal /></a>
+          <a className="header-cta" href={`mailto:${email}`}>{site.header_button} <Arrow diagonal /></a>
           <button className="menu-button" type="button" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} aria-controls="main-navigation" onClick={() => setMenuOpen((open) => !open)}>
             <span></span><span></span>
           </button>
@@ -148,12 +150,12 @@ function App() {
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-content">
             <div className="hero-copy">
-              <p className="eyebrow hero-eyebrow"><span className="orange-line"></span> INDEPENDENT CREATIVE STUDIO</p>
-              <h1 id="hero-title">Make it<br /><span className="italic-word">mean</span> <span className="hero-something">something<span className="period">.</span></span></h1>
+              <p className="eyebrow hero-eyebrow"><span className="orange-line"></span> {home.hero.eyebrow}</p>
+              <h1 id="hero-title">{home.hero.title_start}<br /><span className="italic-word">{home.hero.title_italic}</span> <span className="hero-something">{home.hero.title_end}<span className="period">.</span></span></h1>
               <div className="hero-bottom">
-                <p>Thoughtful creative work for people with something to say. Simple, considered, and full of character.</p>
+                <p>{home.hero.text}</p>
               </div>
-              <a className="contact-button" href={`mailto:${email}?subject=Let's%20work%20together`}>Start a conversation <Arrow diagonal /></a>
+              <a className="contact-button" href={`mailto:${email}?subject=Let's%20work%20together`}>{home.hero.button} <Arrow diagonal /></a>
             </div>
             <div className="hero-art flyer-stack" role="img" aria-label="A stack of promotional designs from the portfolio">
               {headerImages.map((image, index) => <div key={image.file} className={`flyer ${flyerClasses[index]}`}><img src={image.src} alt="" /></div>)}
@@ -165,7 +167,7 @@ function App() {
         <section className="portfolio section-pad" id="portfolio" aria-labelledby="portfolio-title">
 
           <div className="portfolio-heading">
-            <h2 id="portfolio-title">Made with <em>feeling.</em></h2>
+            <h2 id="portfolio-title">{home.portfolio.heading} <em>{home.portfolio.heading_emphasis}</em></h2>
           </div>
           {portfolioImages.length > 0 && <div className="portfolio-gallery" onMouseEnter={() => setPortfolioPaused(true)} onMouseLeave={() => setPortfolioPaused(false)} onFocusCapture={() => setPortfolioPaused(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setPortfolioPaused(false) }}>
             <div className="portfolio-frame">
@@ -181,31 +183,18 @@ function App() {
 
         <section className="intro section-pad" id="about">
           <div className="intro-main reveal">
-            <p className="section-kicker"><span>01</span> A SMALL TEAM, WITH ROOM FOR BIG IDEAS</p>
-            <h2>Small studio.<br /><em>Big feeling.</em></h2>
-            <p className="intro-description">We’re a team of five bringing strategy, design and promotion together. Work directly with the people shaping your brand, building your website and putting your message out into the world.</p>
+            <p className="section-kicker"><span>01</span> {home.about.kicker}</p>
+            <h2>{home.about.heading}<br /><em>{home.about.heading_emphasis}</em></h2>
+            <p className="intro-description">{home.about.text}</p>
           </div>
           <div className="service-grid">
-            <article className="service-card reveal">
-              <div className="service-image"><img src="/assets/promo/6-Spoko Pizza.png" alt="Website design shown on a warm, colourful campaign layout" loading="lazy" /></div>
-              <div className="service-meta"><span>02</span><span>WEB</span></div>
-              <h3>Websites</h3><p>A thoughtful, easy-to-use home for your business that turns a first visit into a next step.</p>
-            </article>
-            <article className="service-card reveal">
-              <div className="service-image"><img src="/assets/promo/3-Spoko Florist.png" alt="Floral graphic design with expressive typography" loading="lazy" /></div>
-              <div className="service-meta"><span>03</span><span>DESIGN</span></div>
-              <h3>Graphic design</h3><p>Distinctive visuals and a consistent look that make your brand easy to recognise.</p>
-            </article>
-            <article className="service-card reveal">
-              <div className="service-image"><img src="/assets/promo/4-Spoko Sushi.png" alt="Restaurant social promotion artwork for a food business" loading="lazy" /></div>
-              <div className="service-meta"><span>04</span><span>SOCIAL</span></div>
-              <h3>Social promotion</h3><p>Useful, engaging content that keeps you part of the conversation with your audience.</p>
-            </article>
-            <article className="service-card reveal">
-              <div className="service-image"><img src="/assets/promo/1-Spoko Scoops.png" alt="Bright ice cream advertising campaign creative" loading="lazy" /></div>
-              <div className="service-meta"><span>05</span><span>REACH</span></div>
-              <h3>Advertising</h3><p>Focused campaigns that put your message in front of the people most likely to care.</p>
-            </article>
+            {home.services.map((service, index) => (
+              <article className="service-card reveal" key={index}>
+                <div className="service-image"><img src={service.image} alt={service.image_alt} loading="lazy" /></div>
+                <div className="service-meta"><span>{String(index + 2).padStart(2, '0')}</span><span>{service.tag}</span></div>
+                <h3>{service.title}</h3><p>{service.text}</p>
+              </article>
+            ))}
           </div>
         </section>
 
@@ -213,25 +202,24 @@ function App() {
 
         <section className="approach section-pad" id="approach">
           <div className="approach-heading reveal">
-            <h2>Less noise.<br /><em>More impact.</em></h2>
-            <p>Good design and advertising start with a reason. We find the clearest way to tell your story, then make every piece work together—so your marketing feels recognisable, reaches the right people and gives them a reason to act.</p>
+            <h2>{home.approach.heading}<br /><em>{home.approach.heading_emphasis}</em></h2>
+            <p>{home.approach.text}</p>
           </div>
           <div className="process-track">
-            <article className="process-step reveal"><span className="process-marker">01</span><p className="process-label">TALK IT THROUGH</p><h3>Start with a proper chat</h3><p>We get to know you, your business and what you’re hoping to do. We’ll trade ideas, ask questions and work out who we need to reach.</p></article>
-            <article className="process-step reveal"><span className="process-marker">02</span><p className="process-label">MAKE A PLAN TOGETHER</p><h3>Choose a direction</h3><p>We’ll bring a few ideas to the table and talk them through with you. Together, we settle on the design, message and best way forward.</p></article>
-            <article className="process-step reveal"><span className="process-marker">03</span><p className="process-label">MAKE THE PIECES</p><h3>Build what you need</h3><p>With a direction agreed, we create the website, graphics and campaign. We keep you in the loop as the work takes shape.</p></article>
-            <article className="process-step reveal"><span className="process-marker">04</span><p className="process-label">PUT IT INTO PRACTICE</p><h3>Get it out there</h3><p>We help get everything live, from publishing the site to rolling out social posts and ads. Then we look at what’s working and decide the next step with you.</p></article>
+            {home.approach.steps.map((step, index) => (
+              <article className="process-step reveal" key={index}><span className="process-marker">{String(index + 1).padStart(2, '0')}</span><p className="process-label">{step.label}</p><h3>{step.title}</h3><p>{step.text}</p></article>
+            ))}
           </div>
         </section>
 
         <section className="contact section-pad" id="contact">
           <div className="contact-card reveal">
             <div className="contact-content">
-              <p className="contact-kicker"><span className="orange-line"></span> HAVE A GOOD ONE IN MIND?</p>
-              <h2>Let's make it <em>happen.</em></h2>
-              <p className="contact-note">Tell us what you’re working on. We’ll bring the right people and ideas to the table.</p>
+              <p className="contact-kicker"><span className="orange-line"></span> {home.contact.kicker}</p>
+              <h2>{home.contact.heading} <em>{home.contact.heading_emphasis}</em></h2>
+              <p className="contact-note">{home.contact.text}</p>
             </div>
-            <a className="contact-button" href={`mailto:${email}?subject=Let's%20work%20together`}>Start a conversation <Arrow diagonal /></a>
+            <a className="contact-button" href={`mailto:${email}?subject=Let's%20work%20together`}>{home.contact.button} <Arrow diagonal /></a>
           </div>
         </section>
       </main>
@@ -240,7 +228,7 @@ function App() {
         <div className="footer-main">
           <div className="footer-brand">
             <a className="wordmark footer-logo" href="#top" aria-label="Spoko home"><img className="wordmark-symbol" src="/assets/S.png" alt="" /><span>poko<span className="wordmark-dot">.</span></span></a>
-            <p>Thoughtful ideas.<br />Made with character.</p>
+            <p>{site.footer_line1}<br />{site.footer_line2}</p>
           </div>
           <div className="footer-column">
             <p className="footer-label">Explore</p>
@@ -253,13 +241,13 @@ function App() {
             <a className="footer-email" href={`mailto:${email}`}>{email} <Arrow diagonal /></a>
             <div className="footer-location">
               <p className="footer-label">Based in</p>
-              <p>Springfield, 4300<br />Queensland, Australia</p>
+              <p>{site.location_line1}<br />{site.location_line2}</p>
             </div>
           </div>
           <a className="footer-back-top" href="#top"><span>Back to top</span><span className="footer-back-top-icon" aria-hidden="true">↑</span></a>
         </div>
         <div className="footer-bottom">
-          <div className="footer-legal"><small>© {new Date().getFullYear()} Spoko</small><span>ABN: 27 526 508 101</span></div>
+          <div className="footer-legal"><small>© {new Date().getFullYear()} Spoko</small><span>ABN: {site.abn}</span></div>
           <a className="footer-credit" href="https://revilodev.com" target="_blank" rel="noopener noreferrer" aria-label="Site by ReviloDev, 2026 (opens in a new tab)">
             <img className="credit-logo" src={`${import.meta.env.BASE_URL}assets/revilodev.png`} width="40" height="40" alt="" />
             <span className="credit-copy"><span>Site by</span><strong>ReviloDev</strong></span>

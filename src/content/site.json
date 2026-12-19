@@ -1,7 +1,9 @@
 {
-  "title": "Spoko",
-  "tagline": "Replace me in the dashboard",
-  "primary": "#ffffff",
-  "background": "#0b0f14",
-  "text": "#e8eaed"
+  "email": "contact@spoko.site",
+  "header_button": "Let's talk",
+  "footer_line1": "Thoughtful ideas.",
+  "footer_line2": "Made with character.",
+  "location_line1": "Springfield, 4300",
+  "location_line2": "Queensland, Australia",
+  "abn": "27 526 508 101"
 }

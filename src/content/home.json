@@ -1,11 +1,84 @@
 {
-  "sections": [
+  "hero": {
+    "eyebrow": "INDEPENDENT CREATIVE STUDIO",
+    "title_start": "Make it",
+    "title_italic": "mean",
+    "title_end": "something",
+    "text": "Thoughtful creative work for people with something to say. Simple, considered, and full of character.",
+    "button": "Start a conversation"
+  },
+  "portfolio": {
+    "heading": "Made with",
+    "heading_emphasis": "feeling."
+  },
+  "about": {
+    "kicker": "A SMALL TEAM, WITH ROOM FOR BIG IDEAS",
+    "heading": "Small studio.",
+    "heading_emphasis": "Big feeling.",
+    "text": "We’re a team of five bringing strategy, design and promotion together. Work directly with the people shaping your brand, building your website and putting your message out into the world."
+  },
+  "services": [
     {
-      "heading": "Sample section",
-      "text": "Replace me in the dashboard.",
-      "image": "",
-      "button_label": "",
-      "button_link": ""
+      "image": "/assets/promo/6-Spoko Pizza.png",
+      "image_alt": "Website design shown on a warm, colourful campaign layout",
+      "tag": "WEB",
+      "title": "Websites",
+      "text": "A thoughtful, easy-to-use home for your business that turns a first visit into a next step."
+    },
+    {
+      "image": "/assets/promo/3-Spoko Florist.png",
+      "image_alt": "Floral graphic design with expressive typography",
+      "tag": "DESIGN",
+      "title": "Graphic design",
+      "text": "Distinctive visuals and a consistent look that make your brand easy to recognise."
+    },
+    {
+      "image": "/assets/promo/4-Spoko Sushi.png",
+      "image_alt": "Restaurant social promotion artwork for a food business",
+      "tag": "SOCIAL",
+      "title": "Social promotion",
+      "text": "Useful, engaging content that keeps you part of the conversation with your audience."
+    },
+    {
+      "image": "/assets/promo/1-Spoko Scoops.png",
+      "image_alt": "Bright ice cream advertising campaign creative",
+      "tag": "REACH",
+      "title": "Advertising",
+      "text": "Focused campaigns that put your message in front of the people most likely to care."
     }
-  ]
+  ],
+  "approach": {
+    "heading": "Less noise.",
+    "heading_emphasis": "More impact.",
+    "text": "Good design and advertising start with a reason. We find the clearest way to tell your story, then make every piece work together—so your marketing feels recognisable, reaches the right people and gives them a reason to act.",
+    "steps": [
+      {
+        "label": "TALK IT THROUGH",
+        "title": "Start with a proper chat",
+        "text": "We get to know you, your business and what you’re hoping to do. We’ll trade ideas, ask questions and work out who we need to reach."
+      },
+      {
+        "label": "MAKE A PLAN TOGETHER",
+        "title": "Choose a direction",
+        "text": "We’ll bring a few ideas to the table and talk them through with you. Together, we settle on the design, message and best way forward."
+      },
+      {
+        "label": "MAKE THE PIECES",
+        "title": "Build what you need",
+        "text": "With a direction agreed, we create the website, graphics and campaign. We keep you in the loop as the work takes shape."
+      },
+      {
+        "label": "PUT IT INTO PRACTICE",
+        "title": "Get it out there",
+        "text": "We help get everything live, from publishing the site to rolling out social posts and ads. Then we look at what’s working and decide the next step with you."
+      }
+    ]
+  },
+  "contact": {
+    "kicker": "HAVE A GOOD ONE IN MIND?",
+    "heading": "Let's make it",
+    "heading_emphasis": "happen.",
+    "text": "Tell us what you’re working on. We’ll bring the right people and ideas to the table.",
+    "button": "Start a conversation"
+  }
 }
