@@ -2,7 +2,7 @@ backend:
   name: github
   repo: Revilo-Dev/Spoko
   branch: main
-  # base_url: https://YOUR-AUTH-WORKER.workers.dev
+  base_url: https://sveltia-cms-auth.zikseli05.workers.dev
 
 site_url: https://spoko.site
 media_folder: public/assets/uploads
