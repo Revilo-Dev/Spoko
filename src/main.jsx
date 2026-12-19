@@ -4,6 +4,7 @@ import './styles.css'
 import './theme.js'
 import site from './content/site.json'
 import home from './content/home.json'
+import { PortfolioGallery, ExtraGalleries } from './Gallery.jsx'
 
 const email = site.email
 const navigationLinks = [
@@ -164,22 +165,17 @@ function App() {
           </div>
         </section>
 
+        <ExtraGalleries after="hero" />
+
         <section className="portfolio section-pad" id="portfolio" aria-labelledby="portfolio-title">
 
           <div className="portfolio-heading">
             <h2 id="portfolio-title">{home.portfolio.heading} <em>{home.portfolio.heading_emphasis}</em></h2>
           </div>
-          {portfolioImages.length > 0 && <div className="portfolio-gallery" onMouseEnter={() => setPortfolioPaused(true)} onMouseLeave={() => setPortfolioPaused(false)} onFocusCapture={() => setPortfolioPaused(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setPortfolioPaused(false) }}>
-            <div className="portfolio-frame">
-              {portfolioImages.map((image, index) => <img key={image.file} className={index === portfolioIndex ? 'portfolio-image is-active' : 'portfolio-image'} src={image.src} alt={image.alt} aria-hidden={index !== portfolioIndex} />)}
-            </div>
-            <div className="portfolio-controls">
-              <span className="portfolio-count">{String(portfolioIndex + 1).padStart(2, '0')} <span>/</span> {String(portfolioImages.length).padStart(2, '0')}</span>
-              <div className="portfolio-dots" aria-label="Choose portfolio image">{portfolioImages.map((image, index) => <button key={image.file} type="button" className={index === portfolioIndex ? 'portfolio-dot is-active' : 'portfolio-dot'} aria-label={`Show portfolio image ${index + 1}`} aria-current={index === portfolioIndex ? 'true' : undefined} onClick={() => setPortfolioIndex(index)} />)}</div>
-              <div className="portfolio-arrows"><button type="button" aria-label="Previous portfolio image" onClick={() => setPortfolioIndex((index) => (index - 1 + portfolioImages.length) % portfolioImages.length)}>←</button><button type="button" aria-label="Next portfolio image" onClick={() => setPortfolioIndex((index) => (index + 1) % portfolioImages.length)}>→</button></div>
-            </div>
-          </div>}
+          <PortfolioGallery />
         </section>
+
+        <ExtraGalleries after="portfolio" />
 
         <section className="intro section-pad" id="about">
           <div className="intro-main reveal">
@@ -200,6 +196,8 @@ function App() {
 
 
 
+        <ExtraGalleries after="about" />
+
         <section className="approach section-pad" id="approach">
           <div className="approach-heading reveal">
             <h2>{home.approach.heading}<br /><em>{home.approach.heading_emphasis}</em></h2>
@@ -212,6 +210,8 @@ function App() {
           </div>
         </section>
 
+        <ExtraGalleries after="approach" />
+
         <section className="contact section-pad" id="contact">
           <div className="contact-card reveal">
             <div className="contact-content">
@@ -222,6 +222,7 @@ function App() {
             <a className="contact-button" href={`mailto:${email}?subject=Let's%20work%20together`}>{home.contact.button} <Arrow diagonal /></a>
           </div>
         </section>
+        <ExtraGalleries after="contact" />
       </main>
 
       <footer className="footer">

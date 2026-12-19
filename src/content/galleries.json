@@ -1,0 +1,43 @@
+{
+  "portfolio": {
+    "layout": "carousel",
+    "images": [
+      {
+        "image": "/assets/promo/1-Spoko Scoops.png",
+        "alt": "Spoko Scoops promotional design",
+        "caption": ""
+      },
+      {
+        "image": "/assets/promo/3-Spoko Florist.png",
+        "alt": "Spoko Florist promotional design",
+        "caption": ""
+      },
+      {
+        "image": "/assets/promo/4-Spoko Sushi.png",
+        "alt": "Spoko Sushi promotional design",
+        "caption": ""
+      },
+      {
+        "image": "/assets/promo/5-Spoko Mornings.png",
+        "alt": "Spoko Mornings promotional design",
+        "caption": ""
+      },
+      {
+        "image": "/assets/promo/6-Spoko Pizza.png",
+        "alt": "Spoko Pizza promotional design",
+        "caption": ""
+      },
+      {
+        "image": "/assets/promo/7-Spoko Books.png",
+        "alt": "Spoko Books promotional design",
+        "caption": ""
+      },
+      {
+        "image": "/assets/promo/8-Spoko Veggies.png",
+        "alt": "Spoko Veggies promotional design",
+        "caption": ""
+      }
+    ]
+  },
+  "extra": []
+}
