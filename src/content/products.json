@@ -7,43 +7,43 @@
   "items": [
     {
       "slug": "club-hoodie",
-      "title": "Club hoodie",
+      "title": "Club Hoodie",
       "text": "A relaxed, everyday hoodie in your club colours, with room for crests, sponsors and member names. A staple for players, supporters and committees.",
       "images": []
     },
     {
       "slug": "club-tracksuit",
-      "title": "Club tracksuit",
+      "title": "Club Tracksuit",
       "text": "A matching jacket and pants for training days and travel, giving your squad a consistent, professional look off the field.",
       "images": []
     },
     {
       "slug": "training-apparel",
-      "title": "Training apparel",
+      "title": "Training Apparel",
       "text": "Lightweight, breathable training tops and shorts, with colours and numbering that tie in with your match-day kit.",
       "images": []
     },
     {
       "slug": "afl-guernsey",
-      "title": "AFL guernsey",
+      "title": "AFL Guernsey",
       "text": "A football guernsey concept with custom panels, club colours and sponsor placement, built to look the part on game day.",
       "images": []
     },
     {
       "slug": "basketball-uniform",
-      "title": "Basketball uniform",
+      "title": "Basketball Kit",
       "text": "A singlet and shorts concept with bold numbering, contrast trim and space for club or sponsor branding.",
       "images": []
     },
     {
       "slug": "football-alternate-kit",
-      "title": "Football alternate kit",
+      "title": "Football Away Kit",
       "text": "An alternate strip concept that complements your home kit while giving the club a distinct second look.",
       "images": []
     },
     {
       "slug": "football-home-kit",
-      "title": "Football home kit",
+      "title": "Football Home Kit",
       "text": "A classic home kit concept built around your primary colours, crest and sponsors.",
       "images": []
     }
