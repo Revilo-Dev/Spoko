@@ -26,13 +26,20 @@ collections:
               - { label: Title - last word (the full stop is added for you), name: title_end, widget: string }
               - { label: Intro text, name: text, widget: text }
               - { label: Button text, name: button, widget: string }
-
-          - label: Portfolio heading
-            name: portfolio
-            widget: object
-            fields:
-              - { label: Heading, name: heading, widget: string }
-              - { label: Italic ending, name: heading_emphasis, widget: string }
+              - label: Flyer stack (up to 3 images - the first sits at the back and the last at the front)
+                name: flyers
+                widget: list
+                max: 3
+                required: false
+                summary: "{{fields.alt}}"
+                fields:
+                  - { label: Image, name: image, widget: image, media_folder: /public/assets/hero, public_folder: /assets/hero }
+                  - { label: Image description (for accessibility), name: alt, widget: string, required: false }
+              - label: Words under the flyers
+                name: stack_labels
+                widget: list
+                required: false
+                field: { label: Word, name: word, widget: string }
 
           - label: About section
             name: about
@@ -109,7 +116,7 @@ collections:
         label: Galleries
         file: src/content/galleries.json
         fields:
-          - label: Main portfolio gallery (the big slideshow)
+          - label: Main portfolio gallery (not shown on the homepage any more)
             name: portfolio
             widget: object
             fields:
@@ -142,12 +149,11 @@ collections:
                 widget: select
                 options:
                   - { label: After the top section, value: hero }
-                  - { label: After the portfolio, value: portfolio }
                   - { label: After the about section, value: about }
                   - { label: After the approach section, value: approach }
                   - { label: After the contact section, value: contact }
                   - { label: Hidden (not shown), value: hidden }
-                default: portfolio
+                default: about
               - label: Layout
                 name: layout
                 widget: select
@@ -163,3 +169,35 @@ collections:
                   - { label: Image, name: image, widget: image, media_folder: /public/assets/promo, public_folder: /assets/promo }
                   - { label: Image description (for accessibility), name: alt, widget: string, required: false }
                   - { label: Caption (grid only), name: caption, widget: string, required: false }
+
+      - name: products
+        label: Products & Portfolio page
+        file: src/content/products.json
+        fields:
+          - { label: Small heading, name: kicker, widget: string }
+          - { label: Heading, name: heading, widget: string }
+          - { label: Heading - italic ending, name: heading_emphasis, widget: string }
+          - { label: Intro text, name: text, widget: text }
+          - { label: Tag on each card, name: tag, widget: string }
+          - label: Products (drag to reorder)
+            name: items
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Folder name (leave as it is), name: slug, widget: hidden, required: false }
+              - { label: Title, name: title, widget: string }
+              - { label: Short description, name: text, widget: text }
+              - label: Images (optional - leave empty to show every image in this product's folder)
+                name: images
+                widget: list
+                required: false
+                summary: "{{fields.label}}"
+                fields:
+                  - { label: Image, name: image, widget: image, media_folder: /public/assets/products, public_folder: /assets/products }
+                  - { label: Label (for example Front or Bottoms), name: label, widget: string, required: false }
+                  - { label: Width, name: width, widget: hidden, required: false }
+                  - { label: Height, name: height, widget: hidden, required: false }
+          - { label: Enquiry box - small heading, name: contact_kicker, widget: string, required: false }
+          - { label: Enquiry box - text, name: contact_text, widget: text, required: false }
+          - { label: Disclaimer heading, name: disclaimer_title, widget: string }
+          - { label: Disclaimer text, name: disclaimer, widget: text }

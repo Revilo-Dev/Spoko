@@ -4,13 +4,16 @@ import './styles.css'
 import './theme.js'
 import site from './content/site.json'
 import home from './content/home.json'
+import ProductsPage from './ProductsPage.jsx'
 import { PortfolioGallery, ExtraGalleries } from './Gallery.jsx'
 
 const email = site.email
+const isProductsPage = window.location.pathname.replace(/\/+$/, '') === '/products'
+const anchor = (id) => (id === 'products' ? '/products' : (isProductsPage ? '/#' : '#') + id)
 const navigationLinks = [
-  { id: 'portfolio', label: 'Portfolio' },
   { id: 'about', label: 'About' },
   { id: 'approach', label: 'Approach' },
+  { id: 'products', label: 'Products & Portfolio' },
   { id: 'contact', label: 'Contact' },
 ]
 const flyerClasses = ['flyer-back', 'flyer-middle', 'flyer-front']
@@ -31,10 +34,10 @@ function App() {
   const [activeSection, setActiveSection] = useState('')
   const [portfolioIndex, setPortfolioIndex] = useState(0)
   const [portfolioPaused, setPortfolioPaused] = useState(false)
-  const headerImages = [
-    ...headerFlyerFiles.map((file) => portfolioImages.find((image) => image.file === file)).filter(Boolean),
-    ...portfolioImages.filter((image) => !headerFlyerFiles.includes(image.file)),
-  ].slice(0, 3)
+  const headerImages = (home.hero.flyers ?? [])
+    .filter((flyer) => flyer.image)
+    .slice(0, 3)
+    .map((flyer) => ({ file: flyer.image, src: flyer.image, alt: flyer.alt || '' }))
 
   useEffect(() => {
     const controller = new AbortController()
@@ -138,7 +141,7 @@ function App() {
         <header className={`site-header${headerCompact ? ' is-compact' : ''}`}>
           <a className="wordmark" href="#top" aria-label="Spoko home" onClick={closeMenu}><img className="wordmark-symbol" src="/assets/S.png" alt="" /><span>poko<span className="wordmark-dot">.</span></span></a>
           <nav id="main-navigation" className={menuOpen ? 'nav nav-open' : 'nav'} aria-label="Main navigation">
-            {navigationLinks.map(({ id, label }) => <a key={id} href={`#${id}`} aria-current={activeSection === id ? 'location' : undefined} onClick={closeMenu}>{label}</a>)}
+            {navigationLinks.map(({ id, label }) => <a key={id} href={anchor(id)} aria-current={activeSection === id ? 'location' : undefined} onClick={closeMenu}>{label}</a>)}
           </nav>
           <a className="header-cta" href={`mailto:${email}`}>{site.header_button} <Arrow diagonal /></a>
           <button className="menu-button" type="button" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} aria-controls="main-navigation" onClick={() => setMenuOpen((open) => !open)}>
@@ -147,6 +150,7 @@ function App() {
         </header>
       </div>
 
+      {isProductsPage ? <ProductsPage /> : (
       <main>
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-content">
@@ -160,21 +164,14 @@ function App() {
             </div>
             <div className="hero-art flyer-stack" role="img" aria-label="A stack of promotional designs from the portfolio">
               {headerImages.map((image, index) => <div key={image.file} className={`flyer ${flyerClasses[index]}`}><img src={image.src} alt="" /></div>)}
-              <div className="flyer-stack-label">CAMPAIGNS <span>•</span> CONTENT <span>•</span> SOCIAL</div>
+              <div className="flyer-stack-label">{(home.hero.stack_labels ?? []).map((word, index) => <React.Fragment key={index}>{index > 0 ? <>{' '}<span>•</span>{' '}</> : null}{word}</React.Fragment>)}</div>
             </div>
           </div>
         </section>
 
         <ExtraGalleries after="hero" />
 
-        <section className="portfolio section-pad" id="portfolio" aria-labelledby="portfolio-title">
-
-          <div className="portfolio-heading">
-            <h2 id="portfolio-title">{home.portfolio.heading} <em>{home.portfolio.heading_emphasis}</em></h2>
-          </div>
-          <PortfolioGallery />
-        </section>
-
+        
         <ExtraGalleries after="portfolio" />
 
         <section className="intro section-pad" id="about">
@@ -224,6 +221,7 @@ function App() {
         </section>
         <ExtraGalleries after="contact" />
       </main>
+      )}
 
       <footer className="footer">
         <div className="footer-main">
@@ -234,7 +232,7 @@ function App() {
           <div className="footer-column">
             <p className="footer-label">Explore</p>
             <nav className="footer-nav" aria-label="Footer navigation">
-              {navigationLinks.map(({ id, label }) => <a key={id} href={`#${id}`}>{label}</a>)}
+              {navigationLinks.map(({ id, label }) => <a key={id} href={anchor(id)}>{label}</a>)}
             </nav>
           </div>
           <div className="footer-column">
