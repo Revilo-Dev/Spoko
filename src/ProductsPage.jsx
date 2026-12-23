@@ -10,49 +10,54 @@ function Arrow({ diagonal = false }) {
   return <span className="arrow" aria-hidden="true">{diagonal ? '↗' : '→'}</span>
 }
 
+// One shared picture shape for the whole page: the middle (median) shape of all the main images,
+// so every card lines up. Images are shown whole (never cropped) inside the frame.
+function frameRatio(imageLists) {
+  const ratios = imageLists
+    .map((list) => list[0])
+    .filter((first) => first && first.width && first.height)
+    .map((first) => first.width / first.height)
+    .sort((a, b) => a - b)
+  if (!ratios.length) return 0.8
+  const middle = Math.floor(ratios.length / 2)
+  const median = ratios.length % 2 ? ratios[middle] : (ratios[middle - 1] + ratios[middle]) / 2
+  return Math.min(Math.max(median, 0.6), 1.4)
+}
+
 function ProductCard({ item, images, index, tag }) {
   const [active, setActive] = useState(0)
-  const [measured, setMeasured] = useState(null)
   const current = images.length ? images[Math.min(active, images.length - 1)] : null
   const alt = current ? item.title + ' concept' + (current.label ? ' - ' + current.label : '') : ''
-
-  // The picture frame takes the shape of the main (first) image, so nothing is cropped or stretched.
-  // Very tall or very wide images are kept within a sensible range. Other angles fit inside the same frame.
-  const first = images[0]
-  const known = first && first.width && first.height ? first.width / first.height : null
-  const ratio = measured || known
-  const frameStyle = ratio ? { aspectRatio: String(Math.min(Math.max(ratio, 0.6), 1.8)) } : undefined
-
-  const onLoad = (event) => {
-    const { naturalWidth, naturalHeight } = event.currentTarget
-    if (active === 0 && naturalWidth && naturalHeight) setMeasured(naturalWidth / naturalHeight)
-  }
+  const hasViews = images.length > 1
 
   return (
     <article className="service-card product-card reveal">
       {current ? (
-        <div className="service-image" style={frameStyle}>
-          <img src={current.image} alt={alt} loading="lazy" onLoad={onLoad} />
+        <div className="service-image">
+          <img src={current.image} alt={alt} loading="lazy" />
         </div>
       ) : (
         <div className="service-image product-placeholder"><span>Image coming soon</span></div>
       )}
-      {images.length > 1 && (
-        <div className="product-thumbs" role="group" aria-label={item.title + ' views'}>
-          {images.map((image, position) => (
-            <button
-              key={position}
-              type="button"
-              className={position === active ? 'product-thumb is-active' : 'product-thumb'}
-              aria-label={'Show ' + (image.label || 'view ' + (position + 1))}
-              aria-pressed={position === active}
-              onClick={() => setActive(position)}
-            >
-              <img src={image.image} alt="" loading="lazy" />
-            </button>
-          ))}
-        </div>
-      )}
+      <div
+        className={hasViews ? 'product-thumbs' : 'product-thumbs product-thumbs-empty'}
+        role={hasViews ? 'group' : undefined}
+        aria-label={hasViews ? item.title + ' views' : undefined}
+        aria-hidden={hasViews ? undefined : 'true'}
+      >
+        {hasViews && images.map((image, position) => (
+          <button
+            key={position}
+            type="button"
+            className={position === active ? 'product-thumb is-active' : 'product-thumb'}
+            aria-label={'Show ' + (image.label || 'view ' + (position + 1))}
+            aria-pressed={position === active}
+            onClick={() => setActive(position)}
+          >
+            <img src={image.image} alt="" loading="lazy" />
+          </button>
+        ))}
+      </div>
       <div className="service-meta"><span>{pad(index + 1)}</span><span>{tag}</span></div>
       <h3>{item.title}</h3><p>{item.text}</p>
     </article>
@@ -75,6 +80,8 @@ export default function ProductsPage() {
   }, [])
 
   const mailto = 'mailto:' + site.email + "?subject=Let's%20work%20together"
+  const resolved = products.items.map((item) => (item.images && item.images.length ? item.images : (discovered[item.slug] ?? [])))
+  const ratio = frameRatio(resolved)
 
   return (
     <main>
@@ -84,11 +91,10 @@ export default function ProductsPage() {
           <h2>{products.heading}<br /><em>{products.heading_emphasis}</em></h2>
           <p className="intro-description">{products.text}</p>
         </div>
-        <div className="service-grid">
-          {products.items.map((item, index) => {
-            const images = item.images && item.images.length ? item.images : (discovered[item.slug] ?? [])
-            return <ProductCard key={index} item={item} images={images} index={index} tag={products.tag} />
-          })}
+        <div className="service-grid" style={{ '--product-frame-ratio': String(ratio) }}>
+          {products.items.map((item, index) => (
+            <ProductCard key={index} item={item} images={resolved[index]} index={index} tag={products.tag} />
+          ))}
         </div>
       </section>
 
