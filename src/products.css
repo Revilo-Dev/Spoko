@@ -1,0 +1,92 @@
+/* Only the concept disclaimer, the thumbnail strip and the picture frame need new styling;
+   everything else on /products reuses existing styles. */
+.products-disclaimer {
+  padding-top: 0;
+}
+
+.products-disclaimer-box {
+  max-width: 76ch;
+  padding-left: 1rem;
+  border-left: 3px solid var(--color-accent);
+}
+
+.products-disclaimer-title {
+  margin: 0 0 0.5rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.products-disclaimer-text {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  opacity: 0.85;
+}
+
+.service-card.product-card .service-image {
+  /* used until the real image size is known; the page then matches each image's own shape */
+  aspect-ratio: 4 / 5;
+  height: auto;
+  overflow: hidden;
+  background: var(--color-surface-raised);
+}
+
+.service-card.product-card .service-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.service-card.product-card .service-image.product-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.product-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0 0;
+}
+
+.product-thumb {
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--color-surface-raised);
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.product-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-thumb:hover,
+.product-thumb.is-active {
+  opacity: 1;
+}
+
+.product-thumb.is-active {
+  border-color: var(--color-accent);
+}
+
+.product-thumb:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
