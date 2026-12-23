@@ -20,7 +20,11 @@
         "alt": ""
       }
     ],
-    "stack_labels": []
+    "stack_labels": [
+      "DESIGN",
+      "INOVATE",
+      "CREATE"
+    ]
   },
   "about": {
     "kicker": "WHO WE ARE",
