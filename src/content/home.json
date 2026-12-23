@@ -5,11 +5,22 @@
     "title_italic": "mean",
     "title_end": "something",
     "text": "Thoughtful creative work for people with something to say. Simple, considered, and full of character.",
-    "button": "Start a conversation"
-  },
-  "portfolio": {
-    "heading": "Made with",
-    "heading_emphasis": "feeling."
+    "button": "Start a conversation",
+    "flyers": [
+      {
+        "image": "/assets/hero/spoko_-_pfp-1.webp",
+        "alt": ""
+      },
+      {
+        "image": "/assets/hero/2- back.png",
+        "alt": ""
+      },
+      {
+        "image": "/assets/uploads/1- front.png",
+        "alt": ""
+      }
+    ],
+    "stack_labels": []
   },
   "about": {
     "kicker": "A SMALL TEAM, WITH ROOM FOR BIG IDEAS",
@@ -80,5 +91,9 @@
     "heading_emphasis": "happen.",
     "text": "Tell us what you’re working on. We’ll bring the right people and ideas to the table.",
     "button": "Start a conversation"
+  },
+  "portfolio": {
+    "heading": "Made with",
+    "heading_emphasis": "feeling."
   }
 }
